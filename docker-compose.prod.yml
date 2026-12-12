@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  centrifugo:
+    image: centrifugo/centrifugo:v5
+    container_name: convohub-wire-prod
+    restart: always
+    volumes:
+      - ./config.json:/centrifugo/config.json
+    command: centrifugo -c config.json
+    ports:
+      - "8000:8000"
+      - "10000:10000"
+    env_file:
+      - .env
+    environment:
+      - CENTRIFUGO_TOKEN_HMAC_SECRET_KEY=${CENTRIFUGO_TOKEN_HMAC_SECRET_KEY}
+      - CENTRIFUGO_API_KEY=${CENTRIFUGO_API_KEY}
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    deploy:
+      resources:
+        limits:
+          memory: 512M

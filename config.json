@@ -1,0 +1,44 @@
+{
+  "token_hmac_secret_key": "${CENTRIFUGO_TOKEN_HMAC_SECRET_KEY}",
+  "api_key": "${CENTRIFUGO_API_KEY}",
+  "admin_password": "${CENTRIFUGO_ADMIN_PASSWORD}",
+  "admin_secret": "${CENTRIFUGO_ADMIN_SECRET}",
+
+  "admin": true,
+  "admin_insecure": false,
+
+  "log_level": "info",
+  "log_format": "json",
+
+  "port": 8000,
+  "grpc_api": true,
+  "grpc_port": 10000,
+
+  "namespaces": [
+    {
+      "name": "conversation",
+      "presence": true,
+      "join_leave": true,
+      "history_size": 100,
+      "history_ttl": "24h",
+      "recover": true,
+      "force_recovery": false
+    },
+    {
+      "name": "user",
+      "presence": false,
+      "join_leave": false,
+      "history_size": 0
+    }
+  ],
+
+  "allowed_origins": ["*"],
+
+  "client_expired_close_delay": "25s",
+  "client_stale_close_delay": "10s",
+  "ping_interval": "25s",
+  "pong_timeout": "10s",
+
+  "proxy_connect_endpoint": "",
+  "proxy_rpc_endpoint": ""
+}
